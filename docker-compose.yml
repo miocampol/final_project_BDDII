@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    container_name: bdii_activa
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: tienda
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./sql/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./sql/02_funciones_triggers.sql:/docker-entrypoint-initdb.d/02_funciones_triggers.sql:ro
+      - ./sql/03_seed.sql:/docker-entrypoint-initdb.d/03_seed.sql:ro
